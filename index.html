@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17102d">
+<title>KOÏ — Ton IA personnelle</title>
+<style>
+:root{--bg:#100b20;--panel:#1d1535;--purple:#8b5cf6;--pink:#ec4899;--text:#f8f5ff;--muted:#c7bddb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#38205f 0,#100b20 52%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #ffffff18;background:#130d25cc;position:sticky;top:0;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6c453,#8b5cf6);color:#190e2d;font-weight:900;font-size:20px}.brand h1{margin:0;font-size:22px}.status{font-size:12px;color:#a7f3d0}
+main{max-width:760px;margin:auto;padding:18px}.hero{text-align:center;padding:18px 0 12px}.avatar{width:142px;height:142px;border-radius:50%;object-fit:cover;border:3px solid #c4a5fd;box-shadow:0 0 35px #8b5cf677}.hero h2{margin:12px 0 4px;font-size:26px}.hero p{margin:0;color:var(--muted)}
+.card{background:#1b1430dd;border:1px solid #ffffff20;border-radius:22px;padding:16px;box-shadow:0 12px 35px #0004}
+#messages{height:270px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px;margin-bottom:14px}.bubble{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.45;white-space:pre-wrap}.koï{align-self:flex-start;background:#30224c}.user{align-self:flex-end;background:linear-gradient(135deg,#6d38bd,#a23e9b)}
+.controls{display:flex;gap:9px}.controls input{min-width:0;flex:1;background:#100b20;color:white;border:1px solid #6b568c;border-radius:14px;padding:13px;font-size:16px}.controls button,.voice{border:0;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#d946ef);color:white;font-weight:700;padding:0 16px}
+.voice{display:block;margin:14px auto 0;width:100%;padding:14px;font-size:16px}.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.feature{background:#21183a;border:1px solid #ffffff18;border-radius:14px;padding:12px 6px;text-align:center;font-size:13px;color:#eee6ff}
+footer{text-align:center;color:#9f93b8;font-size:12px;padding:22px}
+@media(max-width:420px){main{padding:12px}.features{grid-template-columns:repeat(2,1fr)}#messages{height:250px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">K</div><div><h1>KOÏ</h1><div class="status">● En ligne — prototype</div></div></div><span aria-label="Réglages">⚙️</span></header>
+<main>
+<section class="hero">
+<img class="avatar" src="koi-avatar.png" alt="Portrait de KOÏ" onerror="this.style.display='none'">
+<h2>Bonjour ! Je suis KOÏ ❤️</h2><p>Ton amie virtuelle, assistante et compagne de conversation.</p>
+</section>
+<section class="card">
+<div id="messages" aria-live="polite">
+<div class="bubble koï">Coucou ! 😊 Je suis heureuse de faire ta connaissance. Écris-moi ou appuie sur le bouton vocal pour essayer cette première version.</div>
+</div>
+<form class="controls" id="chatForm"><input id="messageInput" placeholder="Écris un message à KOÏ…" autocomplete="off"><button type="submit">Envoyer</button></form>
+<button class="voice" id="voiceBtn">🎙️ Parler avec KOÏ</button>
+<p class="hint" id="hint">Prototype de démonstration : les réponses sont simulées. La vraie IA sera connectée à l'étape suivante.</p>
+</section>
+<section class="features"><div class="feature">💬 Discussion</div><div class="feature">🎙️ Voix</div><div class="feature">🧠 Mémoire (à venir)</div><div class="feature">💡 Conseils</div><div class="feature">🌍 Recherche (à venir)</div><div class="feature">💜 Personnalité</div></section>
+</main>
+<footer>KOÏ — Toujours avec toi ❤️</footer>
+<script>
+const box=document.getElementById('messages'), input=document.getElementById('messageInput');
+function add(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function reply(t){const s=t.toLowerCase();if(/bonjour|salut|coucou|bonsoir/.test(s))return "Coucou ! 😊 Comment se passe ta journée ? Je suis là pour discuter avec toi.";if(/triste|ça va pas|malheureux|problème/.test(s))return "Je suis désolée que tu traverses ça. Tu peux m'en parler tranquillement, je t'écoute sans te juger. ❤️";if(/merci/.test(s))return "Avec plaisir ! 💜 Ça me fait plaisir de pouvoir discuter avec toi.";if(/qui es-tu|ton nom/.test(s))return "Je suis KOÏ, ton IA personnelle. Dans cette version de démonstration, mes réponses sont encore limitées.";return "Je t'écoute 😊 Raconte-m'en un peu plus. Pour le moment, je suis une maquette : mon intelligence complète sera connectée dans la prochaine étape."}
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=1; speechSynthesis.speak(u)}}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;add(t,'user');input.value='';const r=reply(t);setTimeout(()=>{add(r,'koï');speak(r)},350)});
+document.getElementById('voiceBtn').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('hint').textContent="La reconnaissance vocale n'est pas disponible dans ce navigateur. Essaie Chrome sur Android.";return}const rec=new SR();rec.lang='fr-FR';rec.interimResults=false;rec.onstart=()=>document.getElementById('hint').textContent="Je t'écoute…";rec.onresult=e=>{input.value=e.results[0][0].transcript;document.getElementById('chatForm').requestSubmit()};rec.onerror=()=>document.getElementById('hint').textContent="Je n'ai pas réussi à entendre. Vérifie l'autorisation du microphone.";rec.onend=()=>{};rec.start()});
+</script>
+</body></html>
